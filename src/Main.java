@@ -1,4 +1,5 @@
 import java.util.*;
+import java.util.stream.*;
 
 class Bogie {
     String name;
@@ -10,7 +11,7 @@ class Bogie {
     }
 }
 
-public class TrainConsistUC7 {
+public class TrainConsistUC8 {
     public static void main(String[] args) {
         List<Bogie> bogies = new ArrayList<>();
 
@@ -18,9 +19,11 @@ public class TrainConsistUC7 {
         bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 24));
 
-        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+        List<Bogie> filtered = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
 
-        for (Bogie b : bogies) {
+        for (Bogie b : filtered) {
             System.out.println(b.name + " : " + b.capacity);
         }
     }
