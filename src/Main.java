@@ -1,39 +1,17 @@
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
 
-public class TrainConsistApp {
-
+public class TrainConsistUC5 {
     public static void main(String[] args) {
+        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
 
-        System.out.println("=== Train Consist Management App ===");
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
+        trainFormation.add("Sleeper");
 
-        // Create LinkedList for train consist
-        LinkedList<String> trainConsist = new LinkedList<>();
-
-        // Add bogies in order
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
-
-        // Display initial consist
-        System.out.println("\nInitial Train Consist:");
-        System.out.println(trainConsist);
-
-        // Insert Pantry Car at position 2
-        trainConsist.add(2, "Pantry Car");
-
-        System.out.println("\nAfter adding Pantry Car at position 2:");
-        System.out.println(trainConsist);
-
-        // Remove first and last bogie
-        trainConsist.removeFirst();
-        trainConsist.removeLast();
-
-        // Final consist
-        System.out.println("\nFinal Train Consist after removing first and last bogie:");
-        System.out.println(trainConsist);
-
-        System.out.println("\nProgram continues...");
+        for (String bogie : trainFormation) {
+            System.out.println(bogie);
+        }
     }
 }
